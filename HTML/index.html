@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio de Comunicación - SENA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --text: #2c3e50;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --navbar-footer: #bbdefb;
+            --flipcard-primary: #5c6bc0;
+            --flipcard-secondary: #3949ab;
+            --team-hover: #e91e63; /* Nuevo color para hover del equipo */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: white;
+            min-height: 100vh;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes highlight {
+            0%, 100% {
+                background-color: #3498db;
+                transform: scale(1);
+            }
+            50% {
+                background-color: #2980b9;
+                transform: scale(1.05);
+            }
+        }
+
+        /* Navbar */
+        nav {
+            background: var(--navbar-footer);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            animation: slideInLeft 0.6s ease-out;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s infinite;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 1rem;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after {
+            width: 80%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 20px 40px;
+        }
+
+        /* Secciones */
+        .section {
+            display: none;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cards de Evidencias */
+        .evidence-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+            border: 1px solid #e0e0e0;
+        }
+
+        .evidence-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .evidence-card h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .evidence-card h3 {
+            color: var(--secondary);
+            margin: 1rem 0;
+        }
+
+        .story-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-box::before {
+            content: '📖';
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 3rem;
+            opacity: 0.3;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .keyword {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 5px;
+            margin: 0 0.2rem;
+            font-weight: bold;
+            animation: highlight 2s infinite;
+        }
+
+        /* Flip Cards */
+        .flip-card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 300px;
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .flip-card-front {
+            background: linear-gradient(135deg, var(--flipcard-primary) 0%, var(--flipcard-secondary) 100%);
+            color: white;
+        }
+
+.flip-card-front h2 {
+            color: rgb(237, 231, 231);
+        }
+
+        .flip-card-back {
+            background: white;
+            color: var(--text);
+            transform: rotateY(180deg);
+            border: 2px solid var(--flipcard-primary);
+        }
+
+        /* Slides Container */
+        .slides-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .slide {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+
+        .slide:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Taller Cards */
+        .workshop-section {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .answer-box {
+            background: #f8f9fa;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--accent);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .answer-box:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+
+        .team-member::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--team-hover) 0%, blue 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            color: white;
+        }
+
+        .team-member:hover::before {
+            opacity: 1;
+        }
+
+        .member-avatar {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Reflexiones */
+        .reflection-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            border: 1px solid #e0e0e0;
+        }
+
+        .reflection-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .reflection-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navbar-footer);
+            padding: 3rem 2rem 1rem;
+            margin-top: 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #e0e0e0;
+            padding-top: 1rem;
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .flip-card-container {
+                grid-template-columns: 1fr;
+            }
+
+            .slides-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-circle {
+            width: 50px;
+            height: 50px;
+            border: 5px solid white;
+            border-top: 5px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Imagen decorativa */
+        .decorative-img {
+            width: 100%;
+            max-width: 400px;
+            margin: 2rem auto;
+            display: block;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .decorative-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Estilos para análisis de microexpresiones */
+        .microexpression-analysis {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            border-left: 4px solid var(--accent);
+        }
+
+        .microexpression-analysis h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .color-analysis {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .color-box {
+            flex: 1;
+            min-width: 200px;
+            padding: 1rem;
+            border-radius: 8px;
+            color: white;
+            text-align: center;
+        }
+
+        .color-box.green {
+            background: #27ae60;
+        }
+
+        .color-box.beige {
+            background: #d7ccc8;
+            color: #333;
+        }
+
+        .color-box.gray {
+            background: #95a5a6;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-circle"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo">📚 Comunicación SENA</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" onclick="showSection('home')">Inicio</a></li>
+                <li><a href="#" onclick="showSection('evidencias')">Evidencias</a></li>
+                <li><a href="#" onclick="showSection('equipo')">Equipo</a></li>
+                <li><a href="#" onclick="showSection('reflexiones')">Reflexiones</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Container Principal -->
+    <div class="container">
+        <!-- Sección Inicio -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1>Portafolio de Comunicación</h1>
+                <p>Explorando el arte de la comunicación efectiva a través de diversas evidencias y reflexiones</p>
+            </div>
+
+           <style>
+        /* Contenedor de las cartas */
+
+
+        /* Tarjeta */
+        .flip-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+            width: 250px;
+            height: 180px;
+            transition: transform 0.3s;
+        }
+
+        .flip-card:hover {
+            transform: scale(1.05);
+        }
+
+        .flip-card-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .flip-card-front {
+            text-align: center;
+            padding: 15px;
+        }
+        .flip-card2 {
+    background: rgb(49, 35, 35);
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    cursor: pointer;
+    width: 250px;
+    height: 180px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.flip-card2:hover {
+    transform: scale(1.08); /* efecto de ampliación */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3); /* un poco más de sombra */
+}
+
+        /* MODAL */
+        .modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    overflow-y: auto; /* 👈 permite hacer scroll */
+}
+
+
+        .modal-content {
+            background: #fff;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 700px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            color: #555;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #d00;
+        }
+
+        .modal-section {
+            margin-top: 20px;
+            padding: 15px;
+            border-left: 4px solid #8a2be2;
+            background: #f9f6ff;
+            border-radius: 8px;
+        }
+
+        .highlight-box {
+            background: #eee;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        h2, h3 {
+            color: #4a148c;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CARTAS -->
+    <div class="flip-card-container">
+        <div class="flip-card2" onclick="openModal('tiposLenguaje')">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <h2> Tipos de comunicacion asertiva</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card2" onclick="openModal('funcionesLenguaje')">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <h2>Funciones del lenguaje</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card2" onclick="openModal('lenguajeNoVerbal')">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <h2> Lenguaje No Verbal</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALES -->
+    <div id="tiposLenguaje" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('tiposLenguaje')">&times;</span>
+            <h2>📖 Tipos de Lenguaje</h2>
+            
+            <div class="modal-section">
+    <h3>🎯 Lenguaje Asertivo</h3>
+    <p>Se expresa de manera clara, directa y respetuosa, defendiendo ideas sin atacar ni someter a los demás.</p>
+    <ul>
+        <li><strong>Características:</strong> Respeto mutuo, claridad, equilibrio</li>
+        <li><strong>Recursos:</strong> Uso del "yo", mensajes directos, empatía</li>
+        <li><strong>Propósito:</strong> Comunicar sin agresión ni sumisión</li>
+    </ul>
+</div>
+
+<div class="modal-section">
+    <h3>📝 Lenguaje Agresivo</h3>
+    <p>Se comunica de forma dominante, impositiva o hiriente, buscando imponerse sobre los demás.</p>
+    <ul>
+        <li><strong>Características:</strong> Imposición, críticas, falta de respeto</li>
+        <li><strong>Recursos:</strong> Gritos, amenazas, tono autoritario</li>
+        <li><strong>Consecuencia:</strong> Genera conflictos y rechazo</li>
+    </ul>
+</div>
+
+<div class="modal-section">
+    <h3>🎨 Lenguaje Pasivo</h3>
+    <p>Evita expresar opiniones, necesidades o deseos propios, priorizando a los demás.</p>
+    <ul>
+        <li><strong>Características:</strong> Inseguridad, falta de decisión, sumisión</li>
+        <li><strong>Recursos:</strong> Silencios, evasivas, tono bajo</li>
+        <li><strong>Consecuencia:</strong> Puede generar frustración y baja autoestima</li>
+    </ul>
+</div>
+
+<div class="modal-section">
+    <h3>⚖️ Lenguaje Pasivo-Agresivo</h3>
+    <p>Expresa inconformidad de manera indirecta, usando ironías, sarcasmos o evasivas en lugar de una comunicación abierta.</p>
+    <ul>
+        <li><strong>Características:</strong> Indirecto, ambiguo, evasivo</li>
+        <li><strong>Recursos:</strong> Ironía, sarcasmo, silencios prolongados</li>
+        <li><strong>Consecuencia:</strong> Confusión, resentimiento, falta de confianza</li>
+    </ul>
+</div>
+
+        </div>
+    </div>
+
+    <div id="funcionesLenguaje" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('funcionesLenguaje')">&times;</span>
+            <h2>💬 Funciones del Lenguaje</h2>
+            
+           <div class="modal-section">
+    <h3>📡 Función Fática</h3>
+    <p>Su objetivo es iniciar, prolongar o interrumpir la comunicación, asegurando que el canal funcione.</p>
+    <div class="highlight-box">
+        <strong>Características principales:</strong>
+        <ul>
+            <li>Verifica que el mensaje llega</li>
+            <li>Usa expresiones rutinarias</li>
+            <li>No aporta información nueva</li>
+        </ul>
+    </div>
+    <p><strong>Ejemplos:</strong> “¿Me escuchas?”, “Hola”, “¿Aló?”</p>
+</div>
+
+<div class="modal-section">
+    <h3>🎨 Función Poética</h3>
+    <p>Se centra en la forma del mensaje, buscando belleza, estilo o impacto estético.</p>
+    <div class="highlight-box">
+        <strong>Características principales:</strong>
+        <ul>
+            <li>Lenguaje figurado y creativo</li>
+            <li>Importa más el cómo que el qué</li>
+            <li>Se usa en textos literarios</li>
+        </ul>
+    </div>
+    <p><strong>Ejemplos:</strong> Poemas, canciones, slogans publicitarios</p>
+</div>
+
+<div class="modal-section">
+    <h3>📊 Función Referencial</h3>
+    <p>Se centra en transmitir información objetiva sobre la realidad.</p>
+    <div class="highlight-box">
+        <strong>Características principales:</strong>
+        <ul>
+            <li>Lenguaje objetivo y neutral</li>
+            <li>Información verificable y precisa</li>
+            <li>Uso de tercera persona</li>
+        </ul>
+    </div>
+    <p><strong>Ejemplos:</strong> Noticias, informes científicos, manuales técnicos</p>
+</div>
+
+<div class="modal-section">
+    <h3>🗣️ Función Apelativa o Conativa</h3>
+    <p>Su finalidad es influir en el receptor para que actúe, piense o responda de cierta manera.</p>
+    <div class="highlight-box">
+        <strong>Características principales:</strong>
+        <ul>
+            <li>Predominio de imperativos</li>
+            <li>Interpelaciones directas</li>
+            <li>Búsqueda de respuesta</li>
+        </ul>
+    </div>
+    <p><strong>Ejemplos:</strong> “Haz tu tarea”, “Vote por…”, “Cierra la puerta”</p>
+</div>
+
+<div class="modal-section">
+    <h3>📖 Función Metalingüística</h3>
+    <p>Se utiliza cuando el lenguaje habla sobre sí mismo, explicando significados o reglas del idioma.</p>
+    <div class="highlight-box">
+        <strong>Características principales:</strong>
+        <ul>
+            <li>Define conceptos lingüísticos</li>
+            <li>Aclara términos</li>
+            <li>Usa explicaciones y definiciones</li>
+        </ul>
+    </div>
+    <p><strong>Ejemplo:</strong> “La palabra ‘comunicación’ proviene del latín ‘communicatio’”</p>
+</div>
+
+<div class="modal-section">
+    <h3>💓 Función Emotiva o Expresiva</h3>
+    <p>Expresa emociones, sentimientos, opiniones o estados de ánimo del emisor.</p>
+    <div class="highlight-box">
+        <strong>Características principales:</strong>
+        <ul>
+            <li>Uso de primera persona</li>
+            <li>Expresiones subjetivas</li>
+            <li>Abundancia de exclamaciones</li>
+        </ul>
+    </div>
+    <p><strong>Ejemplos:</strong> “¡Estoy feliz!”, “Me duele la cabeza”, “Qué alegría verte”</p>
+</div>
+
+        </div>
+    </div>
+
+    <div id="lenguajeNoVerbal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('lenguajeNoVerbal')">&times;</span>
+            <h2>🎭 Lenguaje No Verbal</h2>
+            
+           <div class="modal-section">
+    <h3>😊 Microexpresiones</h3>
+    <p>Expresiones faciales rápidas e involuntarias que reflejan emociones auténticas del emisor.</p>
+    <div class="highlight-box">
+        <strong>Emociones básicas:</strong>
+        <ul>
+            <li><strong>Alegría:</strong> Sonrisa simétrica, arrugas en los ojos</li>
+            <li><strong>Tristeza:</strong> Cejas caídas, mirada baja</li>
+            <li><strong>Miedo:</strong> Ojos abiertos, cejas arqueadas</li>
+            <li><strong>Enojo:</strong> Cejas fruncidas, labios tensos</li>
+            <li><strong>Sorpresa:</strong> Ojos y cejas muy abiertos</li>
+            <li><strong>Desprecio:</strong> Sonrisa unilateral</li>
+        </ul>
+    </div>
+</div>
+
+<div class="modal-section">
+    <h3>👋 Emblemas</h3>
+    <p>Gestos con significado culturalmente aceptado que pueden sustituir palabras.</p>
+    <ul>
+        <li>Pulgar hacia arriba → aprobación</li>
+        <li>Índice en los labios → silencio</li>
+        <li>Mano extendida → alto/detente</li>
+        <li>Saludo con la mano → saludo/despedida</li>
+    </ul>
+</div>
+
+<div class="modal-section">
+    <h3>🤲 Ademanes</h3>
+    <p>Movimientos que acompañan o refuerzan el discurso hablado.</p>
+    <div class="highlight-box">
+        <strong>Tipos de ademanes:</strong>
+        <ul>
+            <li><strong>Ilustrativos:</strong> Refuerzan lo dicho (señalar, mostrar tamaño)</li>
+            <li><strong>Reguladores:</strong> Controlan turnos en la conversación</li>
+            <li><strong>Adaptadores:</strong> Conductas automáticas (rascarse, acomodarse)</li>
+        </ul>
+    </div>
+</div>
+
+<div class="modal-section">
+    <h3>🕴️ Kinésica</h3>
+    <p>Estudia la comunicación a través de movimientos corporales.</p>
+    <ul>
+        <li>Postura corporal</li>
+        <li>Gestos faciales y manuales</li>
+        <li>Movimientos de cabeza</li>
+        <li>Orientación del cuerpo</li>
+    </ul>
+</div>
+
+<div class="modal-section">
+    <h3>📏 Proxémica</h3>
+    <p>Analiza el uso del espacio personal y social en la comunicación.</p>
+    <ul>
+        <li><strong>Íntima:</strong> hasta 45 cm</li>
+        <li><strong>Personal:</strong> de 45 cm a 1,2 m</li>
+        <li><strong>Social:</strong> de 1,2 m a 3,5 m</li>
+        <li><strong>Pública:</strong> más de 3,5 m</li>
+    </ul>
+</div>
+
+<div class="modal-section">
+    <h3>🗣️ Paralenguaje</h3>
+    <p>Conjunto de elementos vocales que acompañan al habla y transmiten significados.</p>
+    <ul>
+        <li>Tono de voz</li>
+        <li>Volumen</li>
+        <li>Velocidad</li>
+        <li>Pausas y silencios</li>
+        <li>Entonación</li>
+    </ul>
+</div>
+
+<div class="modal-section">
+    <h3>👔 Vestimenta, protocolo y saludo</h3>
+    <p>Aspectos no verbales que comunican identidad, respeto y pertenencia social o cultural.</p>
+    <ul>
+        <li><strong>Vestimenta:</strong> Refleja estatus, rol y contexto</li>
+        <li><strong>Protocolo:</strong> Normas de comportamiento social y formalidad</li>
+        <li><strong>Saludo:</strong> Expresión cultural de cortesía y contacto inicial</li>
+    </ul>
+</div>
+
+        </div>
+    </div>
+
+    <!-- SCRIPT -->
+    <script>
+        function openModal(id) {
+            document.getElementById(id).style.display = 'block';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        // Para cerrar al hacer clic fuera del modal
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(m => {
+                if (event.target === m) {
+                    m.style.display = "none";
+                }
+            });
+        }
+    </script>
+        </section>
+
+        <!-- Sección Evidencias -->
+        <section id="evidencias" class="section">
+            <!-- Evidencia 1: La Sapa Caramelo -->
+            <div class="evidence-card">
+                <h2>📚 Evidencia 1: La Sapa Caramelo</h2>
+                <p style="color: #666; margin-bottom: 1rem;">Ejercicio de narrativa creativa</p>
+                
+                <div class="story-box">
+                    <h3 style="color: #d35400;">Versión de Sebastian Bedoya Valencia</h3>
+                    <p>Estaba la sapa Caremelo sentada a la orilla del río Cauca en el peñasco más alto de la región, pensando de qué manera llego allá, hasta hace poco se encontraba en su casa,¿fue de manera inconsciente? Piensa ella, luego mira hacia abajo del peñasco y ve a su hermano muerto el cual se llamada "<span class="keyword">Moco</span>", este la llamaba para que bajara donde el, pero Caramelo se encontraba angustiada ya que Moco se encontraba clavado en una "<span class="keyword">estaca</span>", ¿será esta la manera en la que murió moco? Se pregunta caramelo nuevamente, ya que no sabía la manera en la que había muerto su hermano. Caramelo quería gritarle a su hermano, pero sintió un "<span class="keyword">nudo</span>" en su garganta con el cual no pudo decir nada, solo buscaba la manera de bajar, hasta que vio una bajada un poco riesgosa pero quería bajar por su hermano, vio una "<span class="keyword">tapa</span>" a su lado por lo que optó por tirarse con esta para amortiguar un poco más la bajada, por fin llego abajo, fue donde su hermano con la "<span class="keyword">esperanza</span>" de verlo nuevamente. De repente se despierta muy asustada, temblando y sudando. Resulta que era una pesadilla que tuvo la sapa Caramelo.</p>
+                </div>
+
+                <div class="story-box" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                    <h3 style="color: #8e44ad;">Versión de Laura Ospina</h3>
+                    <p>Estaba la Sapa Caramelo, sentada a la orilla del río Cauca, en el peñasco más alto de la región, observando cómo jugaban sus hijos. Pero, de un momento a otro, uno de sus hijos, "<span class="keyword">Moco</span>", desapareció. La Sapa Caramelo, muy preocupada, bajó del peñasco. Mientras bajaba, tropezó y chocó contra una "<span class="keyword">estaca</span>". Sus hijos, preocupados, se acercaron a ella. Al acercarse, estaba enredada en un alambre de púas, y, para su desgracia, el único hijo que podía quitar el "<span class="keyword">nudo</span>" para liberar a Sapa era Moco, el cual apareció bajo una "<span class="keyword">tapa</span>", escondido de sus hermanos. Sus hermanos, al encontrarlo, recuperaron la "<span class="keyword">esperanza</span>" de salvar a su madre.</p>
+                </div>
+
+                <div class="story-box" style="background: linear-gradient(135deg, pink 0%, #f79af0 100%);">
+                    <h3 style="color: rgb(253, 2, 203);">Versión de Angélica Montoya</h3>
+                    <p>Estaba la sapa caramelo sentada a la orilla del río Cauca, en el peñasco más alto de la región, disfrutando de su vista hacia el río, hasta que hubo un ruido inesperado que la hizo caer del peñasco, dañando su tranquilidad, y como era tan alto, al caer, salió de ella un "<span class="keyword">moco</span>" de caramelo, se sorprendió tanto, que no sabía que hacer, ni para donde ir, con quien hablar, pero a lo lejos pudo ver una "<span class="keyword">estaca</span>" muy pero muy grande, al acercarse, se dio cuenta que de allí provenía el sonido que la hizo caer desde tan alto, pero aún había algo que la preocupaba, y era ese moco extraño que había salido de ella, se le hizo un "<span class="keyword">nudo</span>" de pensamientos al darse cuenta del porque todo el que la rodeaba le decía sapa caramelo, busco y busco, hasta encontrar una "<span class="keyword">tapa</span>" que sin darse cuenta le daría una solución, fue allí donde se dio cuenta de que no era malo, la tapa era como un espejo, le reflejo que era algo mágico en ella y podría ser lo que la hacía especial entre todos, eso fue lo que le dio la "<span class="keyword">esperanza</span>" de que no todo lo que los demás ven en ella es un reflejo negativo.</p>
+                </div>
+            </div>
+
+            <!-- Evidencia 2: Taller de Comunicación Asertiva -->
+            <div class="evidence-card">
+                <h2>💬 Evidencia 2: Taller de Comunicación Asertiva</h2>
+                <p style="color: #666;">Competencia: Desarrollar procesos de comunicación eficaces y efectivos</p>
+
+                <div class="workshop-section">
+                    <h3>Tipos de Comunicación Identificados</h3>
+                    
+                    <div class="flip-card-container">
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <div>
+                                        <img src="../IMG//ComunicaciónPasiva.jpeg" alt="Comunicación Agresiva" width="200" height="150" style="border-radius: 10px;">
+                                        <h3>😤 Agresiva</h3>
+                                    </div>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Expresan pensamientos ignorando los derechos de los demás, interrumpiendo y alzando la voz</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <div>
+                                        <img src="../IMG/ComunicaciónAgresiva.jpeg" alt="Comunicación Pasiva" width="200" height="150" style="border-radius: 10px;">
+                                        <h3>😔 Pasiva</h3>
+                                    </div>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Ponen las necesidades de los demás por encima de las propias, evitando expresar sentimientos</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <div>
+                                        <img src="../IMG/ComunicaciónAsertiva.jpeg" alt="Comunicación Asertiva" width="200" height="150" style="border-radius: 10px;">
+                                        <h3>😊 Asertiva</h3>
+                                    </div>
+                                </div>
+                                <div class="flip-card-back">
+                                    <p>Busca equilibrio, expresiones claras desde primera persona, estableciendo límites respetuosos</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>Características de la Comunicación Asertiva</h3>
+                    <div class="answer-box">
+                        <ul style="list-style: none; padding-left: 0;">
+                            <li>✅ Hablar en primera persona</li>
+                            <li>✅ Establecer límites claros</li>
+                            <li>✅ Escucha activa</li>
+                            <li>✅ Contacto visual</li>
+                            <li>✅ Manejo de críticas negativas</li>
+                            <li>✅ Lenguaje corporal coherente</li>
+                            <li>✅ Reconocimiento de los derechos de los demás</li>
+                        </ul>
+                    </div>
+
+                    <h3>Participantes del Taller</h3>
+                    <p>• Laura Ospina Acevedo<br>
+                    • Sebastian Bedoya Valencia<br>
+                    • Angélica Montoya</p>
+                </div>
+            </div>
+
+            <!-- Evidencia 3: Funciones del Lenguaje -->
+            <div class="evidence-card">
+                <h2>📊 Evidencia 3: Funciones del Lenguaje - Presentaciones</h2>
+                
+                <div class="slides-container">
+                    <div class="slide">
+                        <h3>📝 Función Referencial</h3>
+                        <p style="color: #7f8c8d; margin-bottom: 1rem;">Por: Sebastian Bedoya & Laura Ospina</p>
+                        
+                        <div style="background: #f0f3f7; padding: 1rem; border-radius: 10px; margin: 1rem 0;">
+                            <p><strong>¿Qué es?</strong><br>
+                            Lenguaje que comunica información objetiva, clara y verificable sobre la realidad, sin opiniones ni emociones.</p>
+                        </div>
+                        
+                        <div style="background: #e8f4f8; padding: 1rem; border-radius: 10px; margin: 1rem 0;">
+                            <p><strong>¿Para qué sirve?</strong><br>
+                            Informar, dar datos y describir hechos de forma objetiva, asegurando mensajes claros y comprobables.</p>
+                        </div>
+                        
+                        <h4>Características:</h4>
+                        <ul style="list-style: none; padding-left: 0;">
+                            <li>📌 Objetivo y sin opiniones</li>
+                            <li>📌 Basado en hechos verificables</li>
+                            <li>📌 Vocabulario formal y exacto</li>
+                            <li>📌 Evita ambigüedades</li>
+                            <li>📌 Apoyado en datos y evidencias</li>
+                        </ul>
+                    </div>
+
+                    <div class="slide">
+                        <h3>🔍 Función Metalingüística</h3>
+                        <p style="color: #7f8c8d; margin-bottom: 1rem;">Por: Angélica Montoya</p>
+                        
+                        <div style="background: #f0f3f7; padding: 1rem; border-radius: 10px; margin: 1rem 0;">
+                            <p><strong>Definición:</strong><br>
+                            Capacidad del lenguaje de hablar sobre sí mismo. Un estilo literario que se analiza a sí mismo.</p>
+                        </div>
+                        
+                        <h4>Niveles del Lenguaje:</h4>
+                        <ul style="list-style: none; padding-left: 0;">
+                            <li>🎯 Fonética y Fonología</li>
+                            <li>🎯 Morfología y Sintaxis</li>
+                            <li>🎯 Semántica y Pragmática</li>
+                            <li>🎯 Análisis del discurso</li>
+                        </ul>
+                        
+                        <h4>Aplicaciones:</h4>
+                        <ul style="list-style: none; padding-left: 0;">
+                            <li>📚 Educación y enseñanza de L2</li>
+                            <li>💻 Tecnología: asistentes de voz, traducción</li>
+                            <li>🏥 Salud: diagnóstico de trastornos del lenguaje</li>
+                            <li>⚖ Justicia: lingüística forense</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Evidencia 4: Lenguaje No Verbal -->
+            <div class="evidence-card">
+                <h2>🎭 Evidencia 4: Lenguaje No Verbal - Análisis de "El Color del Paraíso"</h2>
+                
+                <div class="workshop-section">
+                    <h3>Análisis de Microexpresiones - Sebastian Bedoya Valencia</h3>
+                    
+                    <div class="microexpression-analysis">
+                        <h4>Escena 1: El padre recoge a Mohamed en la escuela para ciegos</h4>
+                        <p><strong>Microexpresión:</strong> El padre sonríe brevemente, pero su mirada y el leve fruncimiento de sus cejas muestran incomodidad y rechazo.</p>
+                        <p><strong>¿Por qué?:</strong> Aunque intenta aparentar alegría por reencontrarse con su hijo, la microexpresión refleja su verdadera emoción: siente vergüenza y carga por tener un hijo ciego.</p>
+                    </div>
+                    
+                    <div class="microexpression-analysis">
+                        <h4>Escena 2: Mohamed regresa al pueblo y se encuentra con su abuela</h4>
+                        <p><strong>Microexpresión:</strong> En el rostro de la abuela aparece un destello de alegría (levemente levantadas las cejas y comisuras de los labios), seguido casi de inmediato por un gesto de preocupación (fruncimiento del entrecejo).</p>
+                        <p><strong>¿Por qué?:</strong> Aunque está feliz de volver a ver a su nieto, la microexpresión revela su temor por la forma en que el padre lo trata y por las cosas que podría pasar.</p>
+                    </div>
+                    
+                    <div class="microexpression-analysis">
+                        <h4>Reflexión sobre el color del paraíso - Sebastian</h4>
+                        <p>Para mi paraíso sería el color verde porque:</p>
+                        <ul>
+                            <li>La película está llena de paisajes naturales, bosques, campos y montañas, que se convierten en el refugio de Mohamed.</li>
+                            <li>El verde simboliza la esperanza, la vitalidad y la conexión espiritual que él siente con el mundo, aunque no pueda verlo.</li>
+                            <li>Aunque Mohamed es ciego, su percepción de la vida es luminosa y esperanzadora. El verde representa lo que él ve con el corazón, frente a la oscuridad emocional que arrastra su padre.</li>
+                            <li>El verde tiene una fuerte carga de fe, espiritualidad y renovación. Esto encaja con el mensaje de la película: la pureza de un niño frente a las pruebas de la vida y el destino.</li>
+                        </ul>
+                    </div>
+                    
+                    <h3>Análisis de Microexpresiones - Laura Ospina Acevedo</h3>
+                    
+                    <div class="microexpression-analysis">
+                        <h4>Escena 1: El niño va en el caballo y experimenta tocando la naturaleza</h4>
+                        <p><strong>Microexpresión:</strong> Podemos apreciar una pequeña expresión de felicidad en el niño, mientras que el padre refleja desaprobación.</p>
+                        <p><strong>¿Por qué?:</strong> El niño piensa que, al tocar la naturaleza, encontrará a Dios y podrá contarle todas sus preocupaciones. Esto le da un alivio emocional y lo libera de la tristeza acumulada, lo que se refleja en su clara expresión de felicidad. Además, mantiene la ilusión de que pronto se reencontrará con su abuela y sus hermanas.</p>
+                    </div>
+                    
+                    <div class="microexpression-analysis">
+                        <h4>Escena 2: El padre pide la mano de la viuda</h4>
+                        <p><strong>Microexpresión:</strong> Cuando los padres de la viuda mencionan que él tiene hijos, el padre muestra una expresión momentánea de vergüenza y preocupación.</p>
+                        <p><strong>¿Por qué?:</strong> Debe ocultar la existencia de su hijo ciego, pues el matrimonio no sería aceptado si lo supieran. Durante la conversación, deja de mirarlos directamente y baja la vista, lo que transmite vergüenza. También realiza un breve apretón de labios, señal clara de que está reprimiendo o escondiendo información.</p>
+                    </div>
+                    
+                    <div class="microexpression-analysis">
+                        <h4>Reflexión sobre el color del paraíso - Laura</h4>
+                        <p>Para mi el color del paraíso sería un beige:</p>
+                        <p>No considero que el paraíso sea un lugar de salvación absoluta. Normalmente, cuando nos preguntan de qué color lo imaginamos, muchos pensaríamos en un blanco puro, sin imperfecciones. Pero, ¿realmente el paraíso es un lugar tan puro? Después de todo, basta con arrepentirse para poder entrar en él.</p>
+                        <p>Esto significa que el alma no necesariamente es pura: incluso quien se arrepiente en el último instante puede alcanzar el cielo. Pero surge la pregunta: ¿qué ocurre con las personas que sufrieron a causa de sus acciones? ¿Puede alguien descansar en paz sabiendo que su agresor, con un arrepentimiento de último minuto, también está allí?</p>
+                        <p>Así, en el paraíso conviven quienes fueron siempre buenos con aquellos que hicieron daño y solo se arrepintieron al final, sin demostrar un verdadero cambio.</p>
+                        <p>Por eso pienso que el paraíso no es blanco, sino beige: una mezcla entre la suciedad que asciende junto con el arrepentimiento final y la pureza de las almas buenas que soportaron injusticias. El blanco predomina porque los buenos siempre serán más, ya que el ser humano no se arrepiente fácilmente de sus acciones.</p>
+                    </div>
+                    
+                    <h3>Análisis de Lenguaje No Verbal - Angélica Montoya</h3>
+                    
+                    <div class="microexpression-analysis">
+                        <h4>Reflexión sobre el color del paraíso - Angélica</h4>
+                        <p>Para mí el color que representa "El color del paraíso" es gris, ya que a pesar de que el niño vivía en la oscuridad de su ceguera, él mantenía una espiritualidad y tranquilidad al conectarse con la naturaleza que lo rodeaba.</p>
+                        <p>El gris representa el equilibrio entre la oscuridad de su condición física y la luz interior que le permitía percibir la belleza del mundo a su manera única.</p>
+                    </div>
+                    
+                    <div class="microexpression-analysis">
+                        <h4>Escena 1: El niño y su padre llegan al hogar de la abuela</h4>
+                        <p><strong>Ademanes identificados:</strong> El niño grita y agita su mano en modo de saludo, moviendo sus manos para acompañar el habla al saludar.</p>
+                        <p><strong>Análisis:</strong> Estos movimientos son ademanes que refuerzan su expresión verbal, mostrando su entusiasmo y alegría genuina al reencontrarse con su abuela.</p>
+                    </div>
+                    
+                    <div class="microexpression-analysis">
+                        <h4>Escena 2: Una chica coquetea con el padre del niño</h4>
+                        <p><strong>Emblemas identificados:</strong> La chica muestra su cachete, haciendo un gesto con un significado claro y específico de coqueteo.</p>
+                        <p><strong>Análisis:</strong> Este es un ejemplo de emblema, un gesto no verbal que transmite un mensaje específico sin necesidad de palabras, en este caso, una invitación o insinuación romántica.</p>
+                    </div>
+                    
+                    <div class="color-analysis">
+                        <div class="color-box green">
+                            <h4>Verde - Paraíso según Sebastián</h4>
+                            <p>Esperanza, naturaleza y conexión espiritual</p>
+                        </div>
+                        <div class="color-box beige">
+                            <h4>Beige - Paraíso según Laura</h4>
+                            <p>Mezcla entre pureza e imperfección</p>
+                        </div>
+                        <div class="color-box gray">
+                            <h4>Gris - Paraíso según Angélica</h4>
+                            <p>Equilibrio entre oscuridad y espiritualidad</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Equipo -->
+        <section id="equipo" class="section">
+            <div class="hero">
+                <h1>👥 Nuestro Equipo</h1>
+                <p>Conoce a los integrantes que han trabajado en este portafolio de comunicación</p>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-avatar">S</div>
+                    <h3>Sebastian Bedoya Valencia</h3>
+                    <p>Estudiante de Comunicación</p>
+                    <p style="margin-top: 1rem; font-style: italic;">"La comunicación efectiva es la base de todas las relaciones humanas"</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="member-avatar">A</div>
+                    <h3>Angélica Montoya</h3>
+                    <p>Estudiante de Comunicación</p>
+                    <p style="margin-top: 1rem; font-style: italic;">"Cada palabra tiene el poder de construir o destruir puentes"</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="member-avatar">L</div>
+                    <h3>Laura Ospina Acevedo</h3>
+                    <p>Estudiante de Comunicación</p>
+                    <p style="margin-top: 1rem; font-style: italic;">"La verdadera comunicación comienza con la escucha activa"</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Reflexiones -->
+        <section id="reflexiones" class="section">
+            <div class="hero">
+                <h1>🤔 Reflexiones Personales</h1>
+                <p>Nuestras experiencias y aprendizajes sobre la comunicación en el entorno familiar</p>
+            </div>
+
+            <!-- Reflexión de Sebastian -->
+            <div class="reflection-card">
+                <div class="reflection-header">
+                    <div class="reflection-icon">L</div>
+                    <h2>Reflexión de Laura: Reconciliación con mi padre</h2>
+                </div>
+                <p>Durante mucho tiempo, mi relación con mi padre estuvo marcada por la distancia emocional. Ambos éramos reservados y evitábamos hablar de sentimientos. Un día, después de una discusión sin importancia, decidí aplicar lo aprendido sobre comunicación asertiva.</p>
+                <p>En lugar de guardar resentimiento, busqué un momento tranquilo para expresarle cómo me sentía usando frases en primera persona: "Me siento triste cuando no podemos comunicarnos" en lugar de "Tú nunca me escuchas". Para mi sorpresa, él también abrió su corazón y me contó sobre sus propias dificultades para expresar emociones, heredadas de his educación.</p>
+                <p>Esa conversación marcó un antes y un después. Ahora tenemos "citas de café" cada dos semanas donde hablamos abiertamente. Aprendí que la comunicación familiar requiere valentía para vulnerarse y paciencia para escuchar.</p>
+            </div>
+
+            <!-- Reflexión de Angélica -->
+            <div class="reflection-card">
+                <div class="reflection-header">
+                    <div class="reflection-icon">A</div>
+                    <h2>Reflexión de Angélica: Reconciliándome  con mi hermano menor</h2>
+                </div>
+                <p>Mi hermano y yo éramos muy unidos en la infancia, pero la diferencia de edad (3 años) y de genero, nuestras diferencias nos fueron distanciando a medida que crecíamos. El se convirtió en un adolescente y yo en una joven adulta. Nuestras conversaciones se redujeron a peleas.</p>
+                <p>Impulsada por la clase de comunicación, propuse que dedicáramos evitarnos respondernos feo mutuamente. Al principio fue incómodo, pero pronto redescubrimos que no es tan malo convivir juntos y entendernos. Aplicando la escucha activa, me di cuenta de que detrás de su "Estoy bien" todo era totalmente diferente.</p>
+                <p>Ahora no solo somos hermanos, sino confidentes. El me pide consejos y yo lo escucho. La comunicación constante ha fortalecido nuestro vínculo de una manera que no imaginaba posible.</p>
+            </div>
+
+            <!-- Reflexión de Laura -->
+            <div class="reflection-card">
+                <div class="reflection-header">
+                    <div class="reflection-icon">S</div>
+                    <h2>Reflexión de Sebastián: Comunicación intergeneracional con mi abuela</h2>
+                </div>
+                <p>Mi abuela tiene 60 años y yo 16. La brecha generacional siempre fue evidente en nuestras conversaciones: Ella hablaba de recetas tradicionales y yo de redes sociales. Hasta que un día, mientras veíamos su álbum de fotos antiguo, decidí aplicar la comunicación no verbal que habíamos estudiado.</p>
+                <p>En lugar de mirar mi teléfono mientras ella hablaba (Como solía hacer), me concentré en mantener contacto visual, asentir y mostrar interés genuino. Le hice preguntas abiertas sobre su juventud y descubrí historias fascinantes de nuestra familia que nunca había escuchado.</p>
+                <p>Ahora grabamos sus recetas juntas y ella me enseña canciones de su época. A cambio, le muestro cómo usar videollamadas para conectarse con familiares lejanos. Esta experiencia me enseñó que la comunicación efectiva trasciende edades y tecnologías cuando hay genuino interés por el otro.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="footer-section">
+                    <h3>📚 Portafolio de Comunicación</h3>
+                    <p>Proyecto desarrollado como evidencia de aprendizaje en el programa de formación del SENA</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>👥 Integrantes</h3>
+                    <p>• Sebastian Bedoya Valencia<br>
+                    • Angélica Montoya<br>
+                    • Laura Ospina Acevedo</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>📞 Contacto</h3>
+                    <p>Servicio Nacional de Aprendizaje - SENA<br>
+                    Regional Antioquia</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Portafolio de Comunicación - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mostrar/ocultar secciones
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Cerrar menú móvil si está abierto
+            document.getElementById('navLinks').classList.remove('active');
+        }
+
+        // Menú hamburguesa
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Cargar página
+        window.addEventListener('load', function() {
+            // Ocultar loader después de 1.5 segundos
+            setTimeout(function() {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Efectos de scroll
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                nav.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Animaciones al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar elementos para animaciones
+        document.addEventListener('DOMContentLoaded', function() {
+            const elementsToAnimate = document.querySelectorAll('.evidence-card, .slide, .team-member');
+            
+            elementsToAnimate.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
